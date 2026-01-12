@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOMENTUM | Vancouver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --cobalt-blue: #4d69ff;
+            --blur-glow: #7aa7ff;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- THE LOGO STYLE --- */
+        .momentum-logo-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .running-man {
+            font-size: 15rem; /* Mobile Size */
+            color: var(--cobalt-blue);
+            filter: drop-shadow(0 0 30px var(--cobalt-blue));
+            animation: pulse-glow 4s infinite alternate;
+            line-height: 1;
+            
+            width: 1em;
+            height: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            transform: translate(50px, -250px); 
+        }
+
+        @media (min-width: 768px) {
+            .running-man {
+                font-size: 28rem; 
+                transform: translate(80px, -40px); 
+            }
+        }
+
+        /* The Ghost Trails */
+        .running-man::before, .running-man::after {
+            content: '\f70c';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.5;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .running-man::before {
+            transform: translateX(-40px);
+            filter: blur(10px);
+            color: var(--blur-glow);
+        }
+
+        .running-man::after {
+            transform: translateX(-80px);
+            filter: blur(20px);
+            color: white;
+            opacity: 0.2;
+        }
+
+        /* --- TEXT STYLING --- */
+        .hero-title {
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 0 50px rgba(77, 105, 255, 0.8);
+            mix-blend-mode: hard-light; 
+        }
+
+        /* --- UTILS --- */
+        .nav-link.active {
+            border-bottom: 2px solid var(--cobalt-blue);
+            color: var(--cobalt-blue);
+            text-shadow: 0 0 8px var(--cobalt-blue);
+        }
+
+        .ticket-link {
+            color: var(--cobalt-blue);
+            border: 1px solid var(--cobalt-blue);
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+        }
+        .ticket-link:hover {
+            background-color: var(--cobalt-blue);
+            color: white;
+            box-shadow: 0 0 15px var(--cobalt-blue);
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* --- MOBILE MENU ANIMATION --- */
+        .hamburger-active .line-1 {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger-active .line-2 {
+            opacity: 0;
+        }
+        .hamburger-active .line-3 {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        @keyframes pulse-glow {
+            0% { filter: drop-shadow(0 0 20px var(--cobalt-blue)); opacity: 0.9; }
+            100% { filter: drop-shadow(0 0 50px var(--cobalt-blue)); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="text-2xl font-bold tracking-tighter italic z-50 relative">MOMENTUM</div>
+                
+                <div class="hidden md:flex items-center space-x-10 text-xs font-bold uppercase tracking-[0.2em]">
+                    <a href="#home" class="nav-link transition-colors hover:text-blue-400 py-6">Home</a>
+                    <a href="#events" class="nav-link transition-colors hover:text-blue-400 py-6">Events</a>
+                    <a href="#opportunities" class="nav-link transition-colors hover:text-blue-400 py-6">Opportunities</a>
+                    <a href="#instagram" class="nav-link transition-colors hover:text-blue-400 py-6">Instagram</a>
+                    <a href="https://ra.co/events/2343363" target="_blank" class="ticket-link">Tickets</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden z-50 focus:outline-none group">
+                    <div class="w-8 h-0.5 bg-white mb-1.5 transition-all duration-300 shadow-[0_0_10px_#4d69ff] line-1"></div>
+                    <div class="w-8 h-0.5 bg-white mb-1.5 transition-all duration-300 shadow-[0_0_10px_#4d69ff] line-2"></div>
+                    <div class="w-8 h-0.5 bg-white transition-all duration-300 shadow-[0_0_10px_#4d69ff] line-3"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center space-y-10 transition-transform duration-500 -translate-y-full md:hidden">
+        <a href="#home" class="text-3xl font-black uppercase tracking-tighter hover:text-blue-500 transition-colors mobile-link">Home</a>
+        <a href="#events" class="text-3xl font-black uppercase tracking-tighter hover:text-blue-500 transition-colors mobile-link">Events</a>
+        <a href="#opportunities" class="text-3xl font-black uppercase tracking-tighter hover:text-blue-500 transition-colors mobile-link">Opportunities</a>
+        <a href="#instagram" class="text-3xl font-black uppercase tracking-tighter hover:text-blue-500 transition-colors mobile-link">Instagram</a>
+        <a href="https://ra.co/events/ca/vancouver" target="_blank" class="text-xl font-mono text-blue-400 border border-blue-500 px-8 py-3 mt-4 mobile-link">
+            // GET TICKETS
+        </a>
+    </div>
+
+    <section id="home" class="h-screen w-full relative overflow-hidden flex items-center justify-center">
+        <div class="momentum-logo-container">
+            <i class="fa-solid fa-person-running running-man"></i>
+        </div>
+
+        <div class="relative z-10 text-center flex flex-col items-center max-w-4xl px-4">
+            <h1 class="hero-title text-6xl md:text-[9rem] font-black tracking-tighter leading-none mb-6">
+                MOMENTUM
+            </h1>
+            
+            <div class="space-y-2">
+                <p class="text-blue-200 font-mono tracking-widest uppercase text-xs md:text-sm bg-black/40 inline-block px-4 py-2 backdrop-blur-sm border border-blue-500/30 rounded-full">
+                    01/31 The Cobalt • 917 Main St
+                </p>
+            </div>
+
+            <div class="max-w-lg text-center text-gray-200 mt-12 leading-relaxed text-sm md:text-base drop-shadow-md">
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black py-10 border-t border-white/10 relative z-20 -mt-80 md:mt-0">
+        <div class="w-full max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+             <div class="aspect-square bg-blue-900/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-800/20 transition cursor-pointer group">
+                <img src="image/event1.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+            </div>
+            <div class="aspect-square bg-blue-900/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-800/20 transition cursor-pointer group">
+                <img src="image/event2.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+            </div>
+            <div class="aspect-square bg-blue-900/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-800/20 transition cursor-pointer group">
+                <img src="image/event3.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+            </div>
+            <div class="aspect-square bg-blue-900/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-800/20 transition cursor-pointer group">
+                <img src="image/event4.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="min-h-[60vh] bg-black flex flex-col items-center justify-center py-24 border-t border-white/10">
+        <h2 class="text-4xl md:text-6xl font-black mb-16 uppercase italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
+            Upcoming Events
+        </h2>
+
+        <div class="w-full max-w-5xl px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative group mx-auto md:mx-0 w-full max-w-sm md:max-w-none">
+                 <div class="aspect-[3/4] bg-neutral-900 border border-white/10 flex items-center justify-center overflow-hidden hover:border-blue-500/50 transition duration-500 shadow-[0_0_30px_rgba(77,105,255,0.1)]">
+                    <img src="image/eventPoster.jpg" alt="Jan 31 Poster" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-500" />
+                 </div>
+            </div>
+
+            <div class="flex flex-col space-y-8">
+                <div class="border-l-2 border-blue-600 pl-6 py-2 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-blue-400 font-mono text-sm tracking-[0.2em] font-bold">JAN 31 • 2026</span>
+                        <span class="bg-blue-600 text-[10px] px-2 py-1 font-bold rounded text-white uppercase tracking-widest animate-pulse">On Sale</span>
+                    </div>
+                    
+                    <h3 class="text-3xl md:text-5xl font-black italic uppercase mb-2 leading-none group-hover:text-blue-300 transition duration-300">
+                        Momentum
+                    </h3>
+                    
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed uppercase tracking-widest">
+                        Techno / Trance / House<br>
+                        <span class="text-gray-500">
+                            The Cobalt<br>
+                            917 Main St, Vancouver</span>
+                    </p>
+                    
+                    <a href="https://ra.co/events/2343363" target="_blank" class="inline-flex items-center bg-white text-black px-8 py-4 uppercase text-xs font-bold tracking-[0.2em] hover:bg-blue-600 hover:text-white transition duration-300">
+                        Get Tickets <i class="fa-solid fa-ticket ml-3"></i>
+                    </a>
+                </div>
+
+                <div class="pt-8 border-t border-white/10 opacity-50">
+                    <p class="font-mono text-sm text-gray-500 flex items-center">
+                        <span class="w-2 h-2 bg-gray-500 rounded-full mr-3"></span>
+                        MORE DATES TBA
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="opportunities" class="min-h-screen bg-neutral-900 flex flex-col items-center justify-center py-20 border-t border-white/10">
+        <h2 class="text-4xl md:text-6xl font-black mb-2 uppercase italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Open Decks</h2>
+        <p class="text-blue-400 mb-16 uppercase text-xs tracking-[0.3em]">Join the movement</p>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl px-6 w-full">
+            <div class="bg-gradient-to-b from-white/5 to-transparent p-10 border border-white/10 rounded-xl hover:border-blue-500/50 transition duration-500">
+                <h3 class="text-2xl font-bold mb-4 font-mono text-blue-400"> FOR DJS</h3>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    Momentum is always looking for fresh talent to fill our opening slots and support local nightlife. 
+                </p>
+                <ul class="text-sm text-gray-300 space-y-3 list-none">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-blue-500 mr-3"></i> Soundcheck at 8pm</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-blue-500 mr-3"></i> 30 - 60 minute sets</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-blue-500 mr-3"></i> NXS2 Setup Provided</li>
+                </ul>
+            </div>
+
+            <div class="relative bg-blue-900/20 p-10 border border-blue-500/30 rounded-xl overflow-hidden group">
+                <div class="absolute -right-12 -top-12 text-9xl text-blue-500/20 rotate-12 transition-transform group-hover:rotate-45 duration-700">
+                    <i class="fa-solid fa-compact-disc"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 font-mono text-white">SUBMIT MIX</h3>
+                <p class="text-gray-300 mb-8 relative z-10">
+                    Send us your best 30-minute recorded set. SoundCloud or Mixcloud links only.
+                </p>
+                <a href="mailto:booking@604momentum.com" class="relative z-10 inline-flex items-center justify-center w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-6 uppercase tracking-wider transition-all transform hover:scale-[1.02]">
+                    Email Submission <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="instagram" class="py-24 border-t border-white/10 relative flex flex-col items-center min-h-[60vh]">
+        <h2 class="text-4xl md:text-5xl font-black mb-12 uppercase italic tracking-tighter">@604Momentum</h2>
+        
+        <div class="w-full max-w-6xl px-4 mb-12">
+            <script src="https://elfsightcdn.com/platform.js" async></script>
+            <div class="elfsight-app-6afb6528-5974-42bb-9363-fb8d59cf7bbf" data-elfsight-app-lazy></div>
+        </div>
+
+        <a href="https://instagram.com/604momentum" target="_blank" class="border-2 border-white hover:bg-white hover:text-black text-white px-10 py-4 font-bold uppercase tracking-widest transition duration-300">
+            Follow Us
+        </a>
+    </section>
+
+    <footer class="py-8 text-center text-gray-600 text-xs border-t border-white/5 uppercase tracking-widest">
+        &copy; 2026 Momentum Events Vancouver
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('-translate-y-full');
+            btn.classList.toggle('hamburger-active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('-translate-y-full');
+                btn.classList.remove('hamburger-active');
+            });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
